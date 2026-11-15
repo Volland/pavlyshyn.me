@@ -281,6 +281,16 @@ export const books: Book[] = [
     readNote: 'Practical setup for a hybrid human-and-agent workflow; read the parts you will use.',
   },
   {
+    slug: 'thegoatthatdontchooseaplay',
+    title: 'The Goat Does Not Choose the Play',
+    blurb:
+      'Agents that can explain themselves afterwards. A statechart offers the moves, a model or a person picks among them, and a journal records every input — so the run replays exactly and the record explains itself. Built on a worked consumer-lending case, one runnable crate per chapter.',
+    shelf: 'practice',
+    themes: ['architecture', 'logic', 'identity'],
+    depth: 'deep',
+    readNote: 'For anyone whose agent will be asked why — and for the compliance and audit people who will ask.',
+  },
+  {
     slug: 'philosophical-wednesdays-with-ai-powered-architect',
     title: 'Philosophical Wednesdays with an AI Powered Architect',
     blurb:

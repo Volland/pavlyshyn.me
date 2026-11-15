@@ -22,7 +22,7 @@ toggle on its twin, never as a separate entry in the **Catalogue**.
 _Avoid_: version, translation, the UA book
 
 **Modeling Tools**:
-The three VS Code extensions published under `pavlyshyn.*` — Factum ORM, LPG Modeler, Causal Canvas —
+The four visual editors published under `pavlyshyn.*` — Factum ORM, LPG Modeler, Causal Canvas, Vertepnyk —
 presented as one product line with one thesis: draw the model, ship the text, the diagram is disposable.
 Lives on `/projects`.
 _Avoid_: my repos, open source projects, the extensions
@@ -47,6 +47,13 @@ _Avoid_: Packt book, Amazon book
 **Essay**:
 Long-form writing published on this site at `/writing/<slug>`, listed first on `/writing` above the feeds.
 _Avoid_: blog post, article (in copy)
+
+**Vertep**:
+The Rust runtime for SCXML statecharts, durable actors and explainable agents, at vertep.org, with its own
+page at `/projects/vertep` in the memory & agents line. Named for the Ukrainian Christmas puppet theatre;
+**Vertepnyk** (the puppeteer) is its designer and sits with the **Modeling Tools**. Its book is *The Goat
+Does Not Choose the Play* — the Leanpub slug reads `thegoatthatdontchooseaplay`, but the title never does.
+_Avoid_: Vertex, Vertep.js, "the goat book" in copy
 
 **Research Repos**:
 The secondary block on `/projects` — agentic-memory, ladybug-rag, ladybug-rag-rs. Reference

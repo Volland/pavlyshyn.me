@@ -26,20 +26,58 @@ export const roles: Role[] = [
   {
     from: '2026',
     to: 'Present',
-    title: 'Creator · Open-Source Author · Independent Researcher',
-    org: 'Open-source memory systems',
-    strap: 'TypedGraph, Tiramemsu, OxigraphDB, shacl2cypher and a Lean 4 line — one programme: agent memory as a typed, temporal, verifiable graph',
-    domains: ['agentic', 'graph', 'systems'],
+    title: 'Principal Engineer · Verifiable Agents',
+    org: 'Vertep',
+    strap: 'Verifiable AI agents — formally specified, provable agent behaviour',
+    domains: ['agentic', 'identity', 'systems'],
     bullets: [
-      'TypedGraph — turns Markdown notes and code into a typed, validated knowledge graph that people and AI agents share: openCypher, vector search and GraphRAG, a CLI and an MCP server, shipped as an Obsidian plugin and a VS Code extension.',
-      'Tiramemsu — an embedded graph database in Rust on SQLite where every fact has an id, so provenance and belief stack as layers; bitemporal by construction, append-only, SPARQL and openCypher over one store.',
-      'OxigraphDB — an embeddable RDF / SPARQL database for agents at the edge, with time-travel queries over versioned state and a Datalog reasoning layer.',
-      'shacl2cypher — a compiler from W3C SHACL shapes to Cypher validation queries for property graphs, with JUnit and SARIF output for CI; published on PyPI.',
-      'Lean 4 for verifiable agents — lean-elpi, a clean-room λProlog (ELPI) engine inside Lean 4 with kernel-checked proof certificates and Python, Node.js and Rust bindings; lean-tiramemsu, a port of Tiramemsu whose codec, store state machine and query semantics are machine-checked; typed, compile-time-checked database clients for TypeDB 3 (typedb-lean) and LadybugDB (ladybug-lean).',
-      'Author of Graph Engineering — The Loop Memory Model (Packt, 2026) and of Bulletproof Knowledge, on hallucination-resistant neurosymbolic agents in Lean 4 and λProlog, with fully compiled companion code.',
-      'Published the underlying research independently on Zenodo: layered bitemporal graphs and metagraph encodings over identified triples.',
+      'Drive the verifiable-agents programme: agents whose plans, policies and actions are specified and machine-checked in Lean 4 rather than trusted at runtime.',
+      'Design proof-carrying agent workflows — Lean 4 specifications for tool contracts, safety invariants and policy compliance, with LLM-assisted proof search and kernel-checked results.',
+      'Combine formal verification with cryptographic agent identity (DIDs, verifiable credentials) so every agent action is both provably correct and attributable.',
     ],
-    link: { label: 'All projects', href: '/projects' },
+    link: { label: 'vertep.org', href: 'https://vertep.org' },
+  },
+  {
+    from: '2026',
+    to: 'Present',
+    title: 'Creator · Lean 4 Project',
+    org: 'Lean 4 Knowledge',
+    strap: 'AI-powered learning platform — Lean 4 for verifiable knowledge',
+    domains: ['agentic', 'graph'],
+    bullets: [
+      'Built a Lean 4–based knowledge layer that formalises learning content as machine-checked definitions and theorems, giving learners verifiable rather than merely plausible answers.',
+      'Integrated LLM tutoring with Lean 4 proof checking: AI-generated explanations and exercises are validated by the Lean kernel before reaching the learner.',
+      'Linked formally verified progress to verifiable course-completion certificates on the platform.',
+    ],
+    link: { label: 'lean4knowledge.com', href: 'https://lean4knowledge.com' },
+  },
+  {
+    from: '2026',
+    to: 'Present',
+    title: 'Creator · Open-Source Author',
+    org: 'OxigraphDB',
+    strap: 'Open-source graph database for edge agentic AI',
+    domains: ['graph', 'agentic', 'systems'],
+    bullets: [
+      'Building OxigraphDB, an open-source, embeddable RDF / SPARQL graph database designed as the knowledge and memory layer for agentic AI running at the edge.',
+      'Added time-travel queries over versioned graph state, so agents can reason about what was known at any point in time, and a Datalog engine as a recursive reasoning layer for rule-based inference over the knowledge graph.',
+      'Focused on local-first, on-device agent memory: lightweight footprint, standards-based semantics (RDF, SPARQL, SHACL) and no mandatory cloud dependency.',
+    ],
+    link: { label: 'About OxigraphDB', href: '/projects/oxigraphdb' },
+  },
+  {
+    from: '2026',
+    to: 'Present',
+    title: 'Creator · Open-Source Author',
+    org: 'shacl2cypher',
+    strap: 'Open-source SHACL → Cypher compiler for validating property graphs',
+    domains: ['graph', 'systems'],
+    bullets: [
+      'Designed and built a compiler that turns standard W3C SHACL shapes into named, read-only Cypher validation queries for labelled property graphs (Neo4j, LadybugDB).',
+      'Reports every broken rule with the offending node or relationship and the value at fault, with table, JSON, JUnit and SARIF output for CI pipelines.',
+      'Shipped as a CLI and Python package on PyPI (pip install shacl2cypher), with documentation, a SHACL-for-property-graphs guide and LPG Modeler integration.',
+    ],
+    link: { label: 'About shacl2cypher', href: '/projects/shacl2cypher' },
   },
   {
     from: '2025',
@@ -289,11 +327,7 @@ export const expertise = [
   },
   {
     label: 'Agentic & AI infrastructure',
-    body: 'Memory and institutional memory for agents and teams · bitemporal and layered graphs · Agent memory pipelines · semantic extraction-consolidation (FIRE) · promise-graph agent cooperation · agentic world models · multi-agent trust registries · LLM orchestration',
-  },
-  {
-    label: 'Formal methods & verification',
-    body: 'Lean 4 · dependent types and propositions as types · λProlog / ELPI and higher-order logic programming · kernel-checked certificates · certified ontologies · proof policy in CI · differential testing against a reference oracle',
+    body: 'Agent memory pipelines · semantic extraction-consolidation (FIRE) · promise-graph agent cooperation · agentic world models · multi-agent trust registries · verifiable agents · proof-carrying agent workflows (Lean 4) · LLM orchestration',
   },
   {
     label: 'Identity & trust protocols',
@@ -301,10 +335,36 @@ export const expertise = [
   },
   {
     label: 'Languages & runtimes',
-    body: 'Rust · Lean 4 · TypeScript · Python · Go · Kotlin · Scala · C++ · Zig · Clojure — language chosen to fit the problem',
+    body: 'Rust · Lean 4 · TypeScript · Python · Go · Kotlin · Scala · C++ · Zig · Clojure — pragmatic polyglot; language chosen to fit the problem',
   },
   {
     label: 'Delivery & leadership',
-    body: 'Staff/Principal IC · Office of CTO · architecture review · technical hiring · R&D roadmapping · team coaching',
+    body: 'Staff/Principal IC · Office of CTO · architecture review · technical hiring · R&D roadmapping · team coaching · Agile/Scrum',
   },
+];
+
+// "Selected technical work & publications" from the PDF. Books are Leanpub slugs;
+// their titles come from the catalogue.
+export const selectedWork = [
+  {
+    name: 'Factum ORM',
+    body: 'Creator and open-source author of an object-role modelling tool for fact-based conceptual modelling and schema generation.',
+    href: 'https://www.factum-orm.com/',
+  },
+  {
+    name: 'shacl2cypher',
+    body: 'Open-source compiler that turns W3C SHACL shapes into named, read-only Cypher queries, validating Neo4j and LadybugDB property graphs and pinpointing every broken rule (table, JSON, JUnit or SARIF reports).',
+    href: '/projects/shacl2cypher',
+  },
+  {
+    name: 'icebug-rs',
+    body: 'Rust bindings to Icebug, a C++ graph-analytics fork of NetworKit, through the cxx crate — high-performance graph analytics from Rust.',
+  },
+];
+
+export const selectedBooks = [
+  { slug: 'time-aware-ai-memory', note: 'Time as a first-class dimension in agent memory: bi-temporal facts, decay, recency-aware retrieval and causal ordering across episodic and semantic stores.' },
+  { slug: 'sst-4-agenticai', note: "Mark Burgess's Semantic Spacetime ontology (NEAR, LEADS-TO, CONTAINS, EXPRESSES) applied to agent-ready knowledge graphs with consistent semantics for retrieval and reasoning." },
+  { slug: 'typedbforedgeaiagents', note: 'Strongly-typed knowledge graphs as on-device agent memory: PERA modelling, polymorphic entity-relation-attributes and SHACL-style validation at the edge.' },
+  { slug: 'metagraphforaiagents', note: 'Higher-order graph structures — edges over edges, hyperedges, reified relations — for agent reasoning beyond plain triples, with bipartite encodings aligned with HyperGraphRAG.' },
 ];

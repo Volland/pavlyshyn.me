@@ -1,7 +1,7 @@
 ---
 // Diagram Plates — original engraving-idiom SVG showing what each tool produces.
 // These stand in place of product screenshots (see docs/adr/0006).
-interface Props { kind: 'factum' | 'lpg' | 'causal' | 'oxigraph' | 'shacl' | 'typedgraph' | 'tiramemsu'; }
+interface Props { kind: 'factum' | 'lpg' | 'causal' | 'oxigraph' | 'shacl' | 'typedgraph' | 'tiramemsu' | 'vertep' | 'vertepnyk'; }
 const { kind } = Astro.props;
 ---
 
@@ -183,6 +183,75 @@ const { kind } = Astro.props;
       <text class="tiny" x="200" y="190" text-anchor="middle">— never deleted, only retracted —</text>
     </svg>
   )}
+  {kind === 'vertep' && (
+    <svg viewBox="0 0 400 200" role="img" aria-label="A statechart in which a decide state offers two moves, approve and refer; whoever decides picks one of them, and every step is written to a journal first.">
+      <rect class="model" x="20" y="14" width="360" height="104" />
+      <text class="tiny" x="30" y="30">the chart · the stage</text>
+
+      <rect class="artifact-box" x="34" y="56" width="72" height="30" />
+      <text class="lbl" x="70" y="76" text-anchor="middle">applied</text>
+      <path class="edge" d="M106 71H150M144 66l6 5l-6 5" />
+
+      <rect class="decide" x="150" y="52" width="92" height="38" />
+      <text class="lbl" x="196" y="71" text-anchor="middle">decide</text>
+      <text class="tiny" x="196" y="84" text-anchor="middle">model or person</text>
+
+      <path class="edge" d="M242 62H266V40H288M282 35l6 5l-6 5M242 80H266V98H288M282 93l6 5l-6 5" />
+      <rect class="artifact-box" x="288" y="28" width="80" height="24" />
+      <text class="sm" x="328" y="44" text-anchor="middle">approve</text>
+      <rect class="artifact-box" x="288" y="86" width="80" height="24" />
+      <text class="sm" x="328" y="102" text-anchor="middle">refer</text>
+      <text class="cap" x="328" y="73" text-anchor="middle">offered</text>
+
+      <text class="tiny" x="20" y="143">journal</text>
+      <g class="artifact">
+        <rect x="80" y="130" width="52" height="18" />
+        <rect x="140" y="130" width="52" height="18" />
+        <rect x="200" y="130" width="52" height="18" />
+        <rect x="260" y="130" width="52" height="18" />
+        <rect x="320" y="130" width="52" height="18" />
+      </g>
+      <text class="sm" x="106" y="143" text-anchor="middle">input</text>
+      <text class="sm" x="166" y="143" text-anchor="middle">offered</text>
+      <text class="sm warn" x="226" y="143" text-anchor="middle">chosen</text>
+      <text class="sm" x="286" y="143" text-anchor="middle">result</text>
+      <text class="sm" x="346" y="143" text-anchor="middle">next</text>
+
+      <text class="tiny" x="200" y="176" text-anchor="middle">the model picks only among the moves the chart offers</text>
+      <text class="tiny" x="200" y="190" text-anchor="middle">— journaled first, replayed without the model —</text>
+    </svg>
+  )}
+
+  {kind === 'vertepnyk' && (
+    <svg viewBox="0 0 400 200" role="img" aria-label="An SCXML file on the left and the same chart drawn on the right: a checkout state containing cart and payment, with payment active in the simulator. Edits to the drawing are small patches to the text.">
+      <rect class="artifact-box" x="14" y="20" width="170" height="120" />
+      <text class="tiny" x="24" y="36">order.scxml</text>
+      <text class="sm" x="24" y="60">&lt;state id="checkout"&gt;</text>
+      <text class="sm" x="36" y="78">&lt;state id="cart"/&gt;</text>
+      <text class="sm warn" x="36" y="96">&lt;state id="payment"/&gt;</text>
+      <text class="sm" x="24" y="114">&lt;/state&gt;</text>
+      <text class="sm" x="24" y="132">&lt;final id="paid"/&gt;</text>
+
+      <path class="edge" d="M190 80H212M196 75l-6 5l6 5M206 75l6 5l-6 5" />
+      <text class="cap" x="201" y="68" text-anchor="middle">patch</text>
+
+      <rect class="model" x="218" y="20" width="168" height="86" />
+      <text class="tiny" x="228" y="36">checkout</text>
+      <rect class="artifact-box" x="230" y="52" width="60" height="28" />
+      <text class="sm" x="260" y="70" text-anchor="middle">cart</text>
+      <path class="edge" d="M290 66H308M302 61l6 5l-6 5" />
+      <rect class="decide" x="308" y="52" width="66" height="28" />
+      <text class="sm warn" x="341" y="70" text-anchor="middle">payment</text>
+
+      <path class="edge" d="M341 80V117" />
+      <circle class="node" cx="341" cy="126" r="9" />
+      <circle class="dot" cx="341" cy="126" r="5" />
+      <text class="sm" x="324" y="130" text-anchor="end">paid</text>
+
+      <text class="tiny" x="200" y="176" text-anchor="middle">the text is the source · the picture is a patch on it</text>
+      <text class="tiny" x="200" y="190" text-anchor="middle">— simulated on the engine production runs —</text>
+    </svg>
+  )}
 </figure>
 
 <style>
@@ -209,6 +278,7 @@ const { kind } = Astro.props;
 
   .node { fill: none; stroke: var(--ink); stroke-width: 1.2; }
   .collider { fill: none; stroke: var(--orange); stroke-width: 2; }
+  .decide { fill: none; stroke: var(--orange); stroke-width: 2; }
 
   text {
     font-family: var(--serif);

@@ -6,12 +6,12 @@ export interface Tool {
   docs: string;
   repo: string;
   marketplace: string;
-  plate: 'factum' | 'lpg' | 'causal';
+  plate: 'factum' | 'lpg' | 'causal' | 'vertepnyk';
 }
 
 export const thesis = {
   headline: 'Draw the model. Ship the text.',
-  body: `Three VS Code extensions, one conviction. You model visually because a
+  body: `Four visual editors, one conviction. You model visually because a
   diagram is how a person understands structure — and then you commit plain,
   schema-validated JSON, because text is what diffs, merges, reviews and
   generates. The picture is a projection you can throw away and redraw. The
@@ -61,6 +61,22 @@ export const tools: Tool[] = [
     marketplace: 'https://marketplace.visualstudio.com/items?itemName=pavlyshyn.causal-canvas',
     plate: 'causal',
   },
+  {
+    name: 'Vertepnyk',
+    slug: 'vertepnyk',
+    tagline: 'Draw a statechart, then drive it with events — on the engine production runs.',
+    body: `The visual designer and simulator for [Vertep](/projects/vertep) charts.
+    Draw atomic, compound, parallel, final and history states in SCXML or Vertep
+    YAML; every visual edit is a **minimal patch** to the file, so comments and
+    formatting survive and diffs stay small. Validation and simulation run on
+    Vertep's own WebAssembly interpreter: send events with payloads, watch the
+    active configuration, travel back and forth through the run. In VS Code,
+    Obsidian and a desktop app.`,
+    docs: 'https://vertep.org/vertepnyk.html',
+    repo: 'https://github.com/Volland/vertepnyk',
+    marketplace: 'https://marketplace.visualstudio.com/items?itemName=pavlyshyn.vertepnyk-vscode',
+    plate: 'vertepnyk',
+  },
 ];
 
 // Open-source products — each gets a small page at /projects/<slug>.
@@ -74,7 +90,7 @@ export interface Product {
   sample?: { caption: string; code: string };
   home: { label: string; href: string };
   links: { label: string; href: string }[];
-  plate: 'oxigraph' | 'shacl' | 'typedgraph' | 'tiramemsu';
+  plate: 'oxigraph' | 'shacl' | 'typedgraph' | 'tiramemsu' | 'vertep';
   // 'memory' products form the Memory & agents line; the rest are graph tooling.
   group: 'memory' | 'tooling';
 }
@@ -169,6 +185,48 @@ export const products: Product[] = [
       { label: 'PyPI', href: 'https://pypi.org/project/tiramemsu/' },
     ],
     plate: 'tiramemsu',
+    group: 'memory',
+  },
+  {
+    name: 'Vertep',
+    slug: 'vertep',
+    tagline: 'Let a language model choose — but only among the moves your policy allows.',
+    summary:
+      'SCXML statecharts, durable virtual actors and AI agents in Rust. A model chooses only among the moves a chart offers, and every step is journaled before it happens, so any decision replays and explains itself without the model.',
+    body: [
+      `An AI agent is usually a loop around a prompt: its state is a transcript, it
+      cannot be replayed, and its explanation is written afterwards by the same kind
+      of system that gave the answer. That is a poor basis for a loan, a claim or a
+      treatment request, where someone will later ask why.`,
+      `Vertep puts the model at a choice point inside a statechart it does not
+      control. At a decide state the chart offers only the moves enabled right now,
+      and a model, a person or a rule picks one. Inputs, decisions and model results
+      are journaled before they take effect, so a run replays with no model bound and
+      reaches the same states — and the record says what was offered, who chose, and
+      under which version of the rules.`,
+      `The name is the vertep, the travelling puppet theatre of Ukrainian Christmas,
+      whose puppets move only along slots cut in the stage floor. Whoever picks the
+      next move can never cut a new slot.`,
+    ],
+    points: [
+      { label: 'Bounded', body: 'A model cannot pick a move the chart does not offer — a theorem in the Lean model, not a prompt instruction.' },
+      { label: 'Replayable', body: 'Every accepted input is journaled first. Replay the journal with no model bound and reach the same states.' },
+      { label: 'Full SCXML', body: 'The W3C SCXML algorithm, checked against the W3C conformance suite. Write charts in SCXML, YAML or a Rust macro.' },
+      { label: 'Durable actors', body: 'Virtual actors addressed by IRI, with transactional outboxes, durable timers, leased-shard clusters and federation across organisations.' },
+      { label: 'Charts as RDF', body: 'Every chart projects losslessly to RDF with SHACL shapes; its version is the hash of its canonical form, and journals are queryable with SPARQL.' },
+      { label: 'Proven in Lean', body: 'A Lean 4 model replays the Rust traces as an oracle; decider safety, grant enforcement and one writer per custody epoch are theorems.' },
+    ],
+    home: { label: 'Visit vertep.org', href: 'https://vertep.org' },
+    links: [
+      { label: 'Source', href: 'https://github.com/Volland/vertep' },
+      { label: 'The book', href: 'https://leanpub.com/thegoatthatdontchooseaplay' },
+      { label: 'Vertepnyk designer', href: '/projects#vertepnyk' },
+      { label: 'crates.io', href: 'https://crates.io/crates/vertep' },
+      { label: 'npm', href: 'https://www.npmjs.com/package/@vertep/web' },
+      { label: 'PyPI', href: 'https://pypi.org/project/vertep/' },
+      { label: 'API docs', href: 'https://docs.rs/vertep' },
+    ],
+    plate: 'vertep',
     group: 'memory',
   },
   {

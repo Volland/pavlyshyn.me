@@ -12,7 +12,7 @@ const tooling = products.filter((p) => p.group === 'tooling');
 
 <Base
   title="Projects — Volodymyr Pavlyshyn"
-  description="Open-source memory for agents and humans — TypedGraph, Tiramemsu, OxigraphDB — Lean 4 libraries that prove it (lean-elpi, lean-tiramemsu, typedb-lean, ladybug-lean), and three VS Code tools where you draw the model and ship the text.">
+  description="Open-source memory and agents — TypedGraph, Tiramemsu, OxigraphDB, and Vertep for explainable agents — Lean 4 libraries that prove it, and four visual editors where you draw the model and ship the text: Factum ORM, LPG Modeler, Causal Canvas, Vertepnyk.">
 
   <div class="page">
     <header class="head">
@@ -32,7 +32,8 @@ const tooling = products.filter((p) => p.group === 'tooling');
       <p class="standfirst">
         Open-source memory for agents and the teams around them: a shared graph that
         people and agents write together, a database that never forgets what it learned
-        or when, and memory that stays on the device. The research behind it is on the
+        or when, memory that stays on the device — and a runtime where a model only
+        picks among the moves a statechart offers, so every decision can be replayed. The research behind it is on the
         <a href="/papers">Papers</a> page.
       </p>
       <div class="memory-list">
@@ -63,8 +64,9 @@ const tooling = products.filter((p) => p.group === 'tooling');
         An agent's memory makes promises — it never forgets, it never holds a
         contradiction, a query means what it says. In Lean 4 those promises become
         types and theorems the compiler checks, rather than tests that hope. Logic
-        programming, typed database clients, and a proven port of Tiramemsu. Why it
-        matters for agents: <a href="/writing/lean-verifiable-agents">Lean and verifiable agents</a>.
+        programming, typed database clients, and a proven port of Tiramemsu. The
+        libraries, mini-books and courses live at <a href="https://lean4knowledge.com">lean4knowledge.com</a>;
+        why it matters for agents: <a href="/writing/lean-verifiable-agents">Lean and verifiable agents</a>.
       </p>
       <ul class="lean">
         {lean.map((l) => (
@@ -98,6 +100,7 @@ const tooling = products.filter((p) => p.group === 'tooling');
           <h2 class="tool-name">{tool.name}</h2>
           <p class="tool-tagline">{tool.tagline}</p>
           <p class="tool-text" set:html={tool.body
+            .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2">$1</a>')
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
             .replace(/\*(.+?)\*/g, '<em>$1</em>')} />
           <p class="tool-links">

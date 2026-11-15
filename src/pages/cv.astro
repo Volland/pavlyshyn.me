@@ -2,20 +2,24 @@
 import Base from '../layouts/Base.astro';
 import Ornament from '../components/Ornament.astro';
 import ImpactStrip from '../components/ImpactStrip.astro';
-import { roles, domains, education, expertise, languages } from '../data/cv';
+import { roles, domains, education, expertise, languages, selectedWork, selectedBooks } from '../data/cv';
+import { books, leanpubUrl } from '../data/books';
+
+const picks = selectedBooks.map((b) => ({ ...b, title: books.find((x) => x.slug === b.slug)?.title ?? b.slug }));
 ---
 
 <Base
-  title="CV — Volodymyr Pavlyshyn, Principal Engineer & Architect"
-  description="Principal engineer and architect, twice a founding engineer, Office of CTO. Agent memory, knowledge graphs, identity and trust, systems at scale — engineering since 2002. Filterable timeline and PDF.">
+  title="CV — Volodymyr Pavlyshyn, Principal Engineer & Staff Architect"
+  description="Principal engineer and staff architect, twice a founding engineer, Office of CTO. Graph systems, verifiable agents and formal verification in Lean 4, agent memory, identity and trust — engineering since 2002. Filterable timeline and PDF.">
 
   <div class="page">
     <header class="head">
-      <h1 class="display">Principal engineer &amp; architect</h1>
+      <h1 class="display">Principal engineer &amp; staff architect</h1>
       <p class="standfirst">
         Twice a founding engineer, partnering with CTOs on technical vision; architecture
-        across agent memory, graph systems, identity and trust, and systems serving tens of
-        millions of customers. Engineering since 2002.
+        across graph systems, agent memory, verifiable agents and formal verification in
+        Lean 4, identity and trust, and systems serving tens of millions of customers.
+        Engineering since 2002.
       </p>
       <p class="standfirst">
         It is a long list, and you probably want a slice of it — so filter it down to the
@@ -44,7 +48,7 @@ import { roles, domains, education, expertise, languages } from '../data/cv';
             <span class="from">{r.from}</span>
           </div>
           <div class="marker" aria-hidden="true"><span></span></div>
-          <details class="role-body" open={i < 3}>
+          <details class="role-body" open={r.to === 'Present'}>
             <summary>
               <h2 class="role-org">{r.org}</h2>
               <p class="role-title">{r.title}</p>
@@ -58,6 +62,31 @@ import { roles, domains, education, expertise, languages } from '../data/cv';
           </details>
         </article>
       ))}
+    </section>
+
+    <Ornament />
+
+    <section aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">Selected work &amp; publications</h2>
+      <div class="work">
+        <dl class="picks">
+          {selectedWork.map((w) => (
+            <div>
+              <dt>{w.href ? <a href={w.href}>{w.name}</a> : w.name}</dt>
+              <dd>{w.body}</dd>
+            </div>
+          ))}
+        </dl>
+        <div>
+          <h3 class="picks-label">Selected books · <a href="https://leanpub.com/u/vpavlyshyn">Leanpub</a></h3>
+          <ul class="picks-books">
+            {picks.map((b) => (
+              <li><a href={leanpubUrl(b.slug)}>{b.title}</a> <span>{b.note}</span></li>
+            ))}
+          </ul>
+          <p class="picks-more"><a href="/books">The whole catalogue</a> · <a href="/projects">All open-source projects</a> · <a href="/papers">Papers</a></p>
+        </div>
+      </div>
     </section>
 
     <Ornament />
@@ -138,6 +167,21 @@ import { roles, domains, education, expertise, languages } from '../data/cv';
   .chip:hover { border-color: var(--orange); color: var(--orange); }
   .chip.is-on { background: var(--orange); border-color: var(--orange); color: var(--paper); }
   .dl { white-space: nowrap; }
+
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.6rem; }
+  @media (max-width: 48rem) { .work { grid-template-columns: 1fr; gap: 1.6rem; } }
+  .picks { margin: 0; }
+  .picks div { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+  .picks dt { font-variant: small-caps; letter-spacing: 0.1em; text-transform: lowercase; font-size: 1.05rem; }
+  .picks dt a { text-decoration: none; }
+  .picks dd { margin: 0.2rem 0 0; font-size: 0.92rem; color: var(--ink-faded); }
+  .picks-label { font-size: 0.85rem; font-variant: small-caps; letter-spacing: 0.15em; text-transform: lowercase; color: var(--ink-faded); margin: 0.7rem 0 0.4rem; }
+  .picks-books { list-style: none; padding: 0; margin: 0; }
+  .picks-books li { padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+  .picks-books a { text-decoration: none; color: var(--ink); }
+  .picks-books a:hover { color: var(--orange); }
+  .picks-books span { display: block; font-size: 0.88rem; color: var(--ink-faded); margin-top: 0.15rem; }
+  .picks-more { font-size: 0.9rem; margin-top: 1rem; }
   .filter-status { margin-top: 0.8rem; }
   @media (max-width: 40rem) {
     .controls { position: static; }
