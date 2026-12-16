@@ -47,7 +47,6 @@ export const roles: Role[] = [
     domains: ['verification', 'agentic', 'graph'],
     bullets: [
       'Built lean4knowledge.com, the home of my verification work: open-source Lean 4 libraries, free mini-books, short courses (Lean 4 for graph engineers, ELPI and higher-order reasoning) and articles on certified reasoning for knowledge graphs and agents.',
-      'Learning content is formalised as machine-checked definitions and theorems; LLM-generated explanations and exercises are validated by the Lean kernel before reaching the learner, and verified progress links to verifiable course-completion certificates.',
       'hareL4 — Harel statecharts as an executable specification: W3C SCXML semantics written as inductive relations, an interpreter proven sound and complete against them, a proven parse/print round trip, and kernel-checked certificates for properties of user charts; 161 of 161 applicable W3C tests pass.',
       'LeanRDF — the W3C semantics of RDF 1.2, RDFS, OWL 2 RL/EL, SPARQL 1.1 and SHACL Core in Lean 4: untrusted engines find answers, a checker proven sound turns their certificates into theorems, and the SPARQL evaluator and SHACL validator are proven exact (W3C SHACL Core 98/98; no sorry, no new axioms).',
       'lean-elpi — a clean-room λProlog (ELPI) in Lean 4 whose search results become kernel-checked certificates, shipped as a binary and as Python, Node.js and Rust packages; the base for λHoare, now in design, which restates Meta\'s Leanified Hoare Logic (Hoare triples, weakest preconditions, VC generation) as λProlog clauses.',
