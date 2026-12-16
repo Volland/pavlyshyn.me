@@ -26,6 +26,64 @@ export const offers: Offer[] = [
     ],
   },
   {
+    name: 'Executable specifications for agent-written code',
+    deliverables: [
+      'A small Lean 4 specification of your most critical component, owned by your team, that agents can read but not edit.',
+      'A differential test harness and CI gates that check the implementation against it, with proofs where they pay for themselves.',
+    ],
+    shape: 'Project, with handover',
+    body: `Coding agents write more code than anyone can review. Instead of longer
+    reviews, move the trust into a spec: a short Lean model of what the component
+    must do, run as a reference implementation and checked against the real code
+    by differential tests, certificates and — for the parts that justify it — proofs
+    of the actual Rust through Charon and Aeneas. Gates in CI keep the spec intact,
+    reject unapproved axioms and stop an agent from weakening a theorem to make it
+    pass. The method from Lean 4, Rust and Agents, fitted to your codebase.`,
+    fit: [
+      'Agents now write most of a component nobody can afford to get wrong.',
+      'Your tests pass and you still do not trust the change.',
+      'You want formal methods where they matter, without turning the team into a proof shop.',
+    ],
+  },
+  {
+    name: 'Provable agent behaviour',
+    deliverables: [
+      'Your agent’s workflow and policies modelled as a statechart with a formal semantics, and the properties that matter stated as theorems.',
+      'A design for proof-carrying answers: certificates the agent must produce and a small verified checker that accepts or rejects them.',
+    ],
+    shape: 'Design partner or project',
+    body: `For agents that will be asked why: lending, claims, compliance, anything
+    regulated. The workflow becomes a Harel statechart with W3C SCXML semantics, so
+    a model chooses only among the moves the chart offers and every run replays.
+    Rules such as "no payment before the user confirms" become theorems rather than
+    prompt instructions, and answers drawn from a knowledge graph carry a
+    certificate a proven checker accepts — the model proposes, Lean decides. Built on
+    hareL4, Vertep, lean-elpi and LeanRDF.`,
+    fit: [
+      'An auditor or regulator will ask why your agent did what it did.',
+      'Your guardrails are prompts, and you need them to be guarantees.',
+      'Hallucinated facts reaching memory or a customer would be expensive.',
+    ],
+  },
+  {
+    name: 'Lean 4 & formal verification training',
+    deliverables: [
+      'A course for working engineers: dependent types, propositions as types, specifications, proofs and certificate checking in Lean 4.',
+      'Exercises on your own domain — a state machine, a data model or a protocol of yours, specified and checked by the end.',
+    ],
+    shape: 'Multi-day, on-site or remote',
+    body: `Lean 4 for engineers who ship software, not for mathematicians: how to
+    write a specification you can run, when a test is enough and when to prove,
+    how λProlog searches while the Lean kernel checks, and Hoare-style reasoning
+    about imperative code. Taught from The Little Leaner, Logic for Agents and the
+    courses at lean4knowledge.com, around your team’s real systems.`,
+    fit: [
+      'Your team wants to adopt formal verification and does not know where to start.',
+      'You are evaluating Lean, and want an honest account of what it costs and what it buys.',
+      'Your engineers write Rust or TypeScript and have never written a proof.',
+    ],
+  },
+  {
     name: 'Fractional architect',
     deliverables: [
       'Senior architecture ownership for your agent and data platform, on a regular cadence.',
