@@ -1,9 +1,10 @@
 // Timeline data for /cv. Source: cv/pavlyshyn_cv_2026.pdf
 
-export type Domain = 'graph' | 'identity' | 'agentic' | 'leadership' | 'frontend' | 'systems';
+export type Domain = 'graph' | 'identity' | 'agentic' | 'verification' | 'leadership' | 'frontend' | 'systems';
 
 export const domains: { id: Domain; label: string }[] = [
   { id: 'agentic', label: 'Agentic AI' },
+  { id: 'verification', label: 'Formal verification' },
   { id: 'graph', label: 'Graph systems' },
   { id: 'identity', label: 'Identity & trust' },
   { id: 'leadership', label: 'Leadership' },
@@ -29,7 +30,7 @@ export const roles: Role[] = [
     title: 'Principal Engineer · Verifiable Agents',
     org: 'Vertep',
     strap: 'Verifiable AI agents — formally specified, provable agent behaviour',
-    domains: ['agentic', 'identity', 'systems'],
+    domains: ['agentic', 'verification', 'identity', 'systems'],
     bullets: [
       'Drive the verifiable-agents programme: agents whose plans, policies and actions are specified and machine-checked in Lean 4 rather than trusted at runtime.',
       'Design proof-carrying agent workflows — Lean 4 specifications for tool contracts, safety invariants and policy compliance, with LLM-assisted proof search and kernel-checked results.',
@@ -40,14 +41,18 @@ export const roles: Role[] = [
   {
     from: '2026',
     to: 'Present',
-    title: 'Creator · Lean 4 Project',
+    title: 'Creator · Verification in Lean 4',
     org: 'Lean 4 Knowledge',
-    strap: 'AI-powered learning platform — Lean 4 for verifiable knowledge',
-    domains: ['agentic', 'graph'],
+    strap: 'Executable specifications and kernel-checked reasoning — open-source libraries, books and courses',
+    domains: ['verification', 'agentic', 'graph'],
     bullets: [
-      'Built a Lean 4–based knowledge layer that formalises learning content as machine-checked definitions and theorems, giving learners verifiable rather than merely plausible answers.',
-      'Integrated LLM tutoring with Lean 4 proof checking: AI-generated explanations and exercises are validated by the Lean kernel before reaching the learner.',
-      'Linked formally verified progress to verifiable course-completion certificates on the platform.',
+      'Built lean4knowledge.com, the home of my verification work: open-source Lean 4 libraries, free mini-books, short courses (Lean 4 for graph engineers, ELPI and higher-order reasoning) and articles on certified reasoning for knowledge graphs and agents.',
+      'Learning content is formalised as machine-checked definitions and theorems; LLM-generated explanations and exercises are validated by the Lean kernel before reaching the learner, and verified progress links to verifiable course-completion certificates.',
+      'hareL4 — Harel statecharts as an executable specification: W3C SCXML semantics written as inductive relations, an interpreter proven sound and complete against them, a proven parse/print round trip, and kernel-checked certificates for properties of user charts; 161 of 161 applicable W3C tests pass.',
+      'LeanRDF — the W3C semantics of RDF 1.2, RDFS, OWL 2 RL/EL, SPARQL 1.1 and SHACL Core in Lean 4: untrusted engines find answers, a checker proven sound turns their certificates into theorems, and the SPARQL evaluator and SHACL validator are proven exact (W3C SHACL Core 98/98; no sorry, no new axioms).',
+      'lean-elpi — a clean-room λProlog (ELPI) in Lean 4 whose search results become kernel-checked certificates, shipped as a binary and as Python, Node.js and Rust packages; the base for λHoare, now in design, which restates Meta\'s Leanified Hoare Logic (Hoare triples, weakest preconditions, VC generation) as λProlog clauses.',
+      'Executable specifications for agent-written code: a human-owned Lean model, differential tests against the Rust implementation, Charon/Aeneas proofs of the real Rust, and CI gates that stop 26 of 26 planted attacks; agent.lean, an agent library whose tool policies are theorems and which compiles to C for phones and embedded boards.',
+      'Typed, proven data layers: lean-tiramemsu (bitemporal never-forget memory with proven store and query semantics), typedb-lean and ladybug-lean (database clients where an ill-typed query or a write in a read transaction does not compile).',
     ],
     link: { label: 'lean4knowledge.com', href: 'https://lean4knowledge.com' },
   },
@@ -330,6 +335,10 @@ export const expertise = [
     body: 'Agent memory pipelines · semantic extraction-consolidation (FIRE) · promise-graph agent cooperation · agentic world models · multi-agent trust registries · verifiable agents · proof-carrying agent workflows (Lean 4) · LLM orchestration',
   },
   {
+    label: 'Formal methods & verification',
+    body: 'Lean 4 · dependent types · executable specifications · interpreters proven sound and complete · Harel statecharts / W3C SCXML semantics · Hoare logic, weakest preconditions and VC generation · λProlog (ELPI) proof search · proof certificates and verified checkers · differential testing · Charon/Aeneas Rust verification',
+  },
+  {
     label: 'Identity & trust protocols',
     body: 'Self-sovereign identity · DID methods (did:web, did:webvh, did:webs) · KERI · verifiable credentials · GLEIF vLEI · agent reputation systems',
   },
@@ -347,6 +356,21 @@ export const expertise = [
 // their titles come from the catalogue.
 export const selectedWork = [
   {
+    name: 'hareL4',
+    body: 'Harel statecharts you can prove things about: a pure Lean 4 library with W3C SCXML semantics, an interpreter proven sound and complete, and a proven SCXML round trip.',
+    href: 'https://harel4.lean4knowledge.com/',
+  },
+  {
+    name: 'LeanRDF',
+    body: 'RDF, RDFS, OWL 2 RL/EL, SPARQL 1.1 and SHACL Core semantics in Lean 4, with certified entailment and a proven SPARQL evaluator and SHACL validator.',
+    href: 'https://rdf-lean.lean4knowledge.com/',
+  },
+  {
+    name: 'lean-elpi',
+    body: 'λProlog inside Lean 4: logic programs for tactics and proof search, with results the Lean kernel checks. Python, Node.js and Rust packages.',
+    href: 'https://lean-elpi.lean4knowledge.com/',
+  },
+  {
     name: 'Factum ORM',
     body: 'Creator and open-source author of an object-role modelling tool for fact-based conceptual modelling and schema generation.',
     href: 'https://www.factum-orm.com/',
@@ -363,6 +387,9 @@ export const selectedWork = [
 ];
 
 export const selectedBooks = [
+  { slug: 'bulletproofknowledge-aiagents', note: 'Hallucination-resistant neurosymbolic agents in Lean 4 and λProlog: a fact enters memory only with a kernel-checked proof of consistency, and an answer leaves only with a proof from what is stored.' },
+  { slug: 'lean4rustandagents', note: 'Lean 4 as the spec layer for agent-written Rust: a small human-owned specification, and differential tests, certificates and proofs that decide what to trust.' },
+  { slug: 'logic4agenticai', note: 'Logic programming in λProlog as the reasoning layer for LLM agents, with LF proof certificates checked by Lean.' },
   { slug: 'time-aware-ai-memory', note: 'Time as a first-class dimension in agent memory: bi-temporal facts, decay, recency-aware retrieval and causal ordering across episodic and semantic stores.' },
   { slug: 'sst-4-agenticai', note: "Mark Burgess's Semantic Spacetime ontology (NEAR, LEADS-TO, CONTAINS, EXPRESSES) applied to agent-ready knowledge graphs with consistent semantics for retrieval and reasoning." },
   { slug: 'typedbforedgeaiagents', note: 'Strongly-typed knowledge graphs as on-device agent memory: PERA modelling, polymorphic entity-relation-attributes and SHACL-style validation at the edge.' },
