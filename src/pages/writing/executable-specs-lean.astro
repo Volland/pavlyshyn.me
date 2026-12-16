@@ -1,0 +1,270 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ornament from '../../components/Ornament.astro';
+import { article } from '../../data/articles';
+
+const a = article('executable-specs-lean');
+---
+
+<Base title={`${a.title} — Volodymyr Pavlyshyn`} description={a.summary}>
+  <article class="page essay">
+    <p class="crumb meta"><a href="/writing">Writing</a> · essay · {a.date}</p>
+    <h1 class="display">{a.title}</h1>
+    <p class="standfirst">{a.standfirst}</p>
+
+    <Ornament />
+
+    <p>
+      Most specifications are prose. A document says what the system shall do, the
+      code does something, and the distance between the two is discovered in
+      production. Nobody runs the document. Nobody can: it is written for people,
+      and people read it differently on different days.
+    </p>
+    <p>
+      Even standards written with great care drift from themselves. W3C SCXML, the
+      statechart language most engines follow, describes its semantics twice — once
+      in normative prose and once as an informative algorithm in Appendix D — and the
+      two disagree on some edge cases. Two careful descriptions of the same thing, by
+      the same people, and they do not agree. That is not a failure of diligence. It
+      is what happens to any specification that cannot be executed.
+    </p>
+    <p>
+      The problem has become urgent for a new reason. Coding agents write more code
+      than anyone can review, and they are very good at producing a diff that looks
+      right. Reviewing harder does not scale. What scales is moving the trust
+      somewhere else: into a specification small enough for a person to own, precise
+      enough to run, and formal enough to prove things about.
+    </p>
+
+    <h2>One artefact, three jobs</h2>
+    <p>
+      An executable specification is a specification written as a program. In Lean 4
+      that program is also a mathematical object, which gives it three jobs at once.
+    </p>
+    <ol class="loop">
+      <li><strong>It runs.</strong> The spec is a reference implementation — slow, obvious, written for clarity rather than speed. You can call it, feed it inputs, read its outputs.</li>
+      <li><strong>It judges.</strong> The real implementation, in Rust or TypeScript or whatever ships, is run against it on the same inputs. Where they disagree, one of them is wrong, and the spec is the one a person can read.</li>
+      <li><strong>It carries theorems.</strong> Properties are stated about the spec and proved, and the Lean kernel checks the proofs. The model you test against is the same model you reasoned about.</li>
+    </ol>
+    <p>
+      The point is that it is <em>one</em> artefact. In the usual arrangement the test
+      oracle, the design document and the formal model — if there is one — are three
+      things in three tools, and they drift apart. Here there is nothing to drift.
+    </p>
+
+    <h2>A sort, and the agent's tidy mistake</h2>
+    <p>
+      The smallest honest example comes from <a href={a.book.href}>Lean 4, Rust and
+      Agents</a>. The contract for a sort fits in two lines: the output is ordered,
+      and it is a rearrangement of the input. Next to it sits the obvious
+      implementation, insertion sort, as the reference.
+    </p>
+    <figure class="code">
+      <pre><code>{`def ins (x : Nat) : List Nat → List Nat
+  | []      => [x]
+  | y :: ys => if x ≤ y then x :: y :: ys else y :: ins x ys
+
+def isort : List Nat → List Nat
+  | []      => []
+  | x :: xs => ins x (isort xs)
+
+/-- The contract: the output is ordered and
+    is a rearrangement of the input. -/
+def SortSpec (sort : List Nat → List Nat) : Prop :=
+  ∀ xs, (sort xs).Pairwise (· ≤ ·) ∧ (sort xs).Perm xs`}</code></pre>
+      <figcaption>Spec/Sort.lean, from the <a href="https://github.com/Volland/lean4-rust-and-agents-code">companion code</a>. Human-owned: agents may read it, not edit it.</figcaption>
+    </figure>
+    <p>
+      Now ask an agent to write a fast sort in Rust. One plausible answer keeps its
+      output sorted and quietly drops duplicates — a "tidy" sort. Every test that
+      checks sortedness passes. Most hand-written examples pass, because most
+      hand-written examples have no duplicates. The spec does not care how plausible
+      the code looks: <code>[4, 4]</code> comes back as <code>[4]</code>, which is not
+      a permutation of the input, and the differential test stops it.
+    </p>
+    <p>
+      The same spec also yields a checker that is small enough to prove. Rather than
+      trust the Rust sort, accept its output only when it can be shown to meet the
+      contract — and prove that the acceptance test means what it says:
+    </p>
+    <figure class="code">
+      <pre><code>{`def checkSort (inp out : List Nat) : Bool :=
+  decide (out.Pairwise (· ≤ ·)) && decide (out.Perm inp)
+
+theorem checkSort_sound {inp out : List Nat}
+    (h : checkSort inp out = true) :
+    out.Pairwise (· ≤ ·) ∧ out.Perm inp := by
+  simpa [checkSort] using h`}</code></pre>
+      <figcaption>Spec/SortCheck.lean. The untrusted engine does the work; a proven checker decides whether to believe it.</figcaption>
+    </figure>
+    <p>
+      That is the general shape. The implementation is large, fast and untrusted. The
+      spec is small and owned. Between them sit checkers — differential tests,
+      certificates, and proofs where they pay for themselves — and those decide.
+    </p>
+
+    <h2>Statecharts: the standard, specified once</h2>
+    <p>
+      Statecharts are the right tool for long-lived behaviour: orders, devices,
+      protocols, and AI agents that must stay inside a policy. They are usually
+      tested and seldom proven. In <a href="https://harel4.lean4knowledge.com/">hareL4</a>
+      the semantics itself is the executable specification.
+    </p>
+    <p>
+      The W3C prose is written down as inductive relations — what a legal step is,
+      which transitions are enabled, how conflicts resolve. An interpreter that
+      follows Appendix D is then proven <em>sound and complete</em> against those
+      relations: everything it does is allowed by the spec, and everything the spec
+      allows, it can do. Where the prose and Appendix D disagree, each variant is a
+      named switch with a counterexample chart and a theorem, and the variant a chart
+      runs under is part of the chart. The ambiguity in the standard stops being a
+      footnote and becomes a checked choice.
+    </p>
+    <p>And then the spec pays out on your own charts:</p>
+    <figure class="code">
+      <pre><code>{`-- An existing SCXML file becomes a Lean constant,
+-- checked well formed at compile time.
+def order : WFChart Null := scxml_file% "order.scxml"
+
+def env : List (Event Null.Val) := [{ name := "pay" }, { name := "cancel" }]
+
+-- The kernel checks it: an order is never both paid and cancelled.
+theorem never_paid_and_cancelled :
+    Always .prose order env fun s =>
+      !(inState order "paid" s && inState order "cancelled" s) :=
+  invariant_sound (cert := ⟨1, 2⟩) (by decide +kernel)`}</code></pre>
+      <figcaption>From the hareL4 README, compiled by its CI. A checker finds the certificate; the kernel turns it into a theorem.</figcaption>
+    </figure>
+    <p>
+      The same chart file still runs on any conforming engine — the SCXML round trip
+      is proven, <code>parse (print c) = c</code> — and the interpreter passes all 161
+      applicable W3C conformance tests. It is also the oracle for
+      <a href="/projects/vertep">Vertep</a>, my Rust statechart runtime: the Rust
+      engine's traces are replayed against the Lean model, and where they differ,
+      there is a bug or a decision to write down.
+    </p>
+
+    <h2>Hoare logic: one relation, three uses</h2>
+    <p>
+      The furthest form of the idea is a specification that runs, searches and proves
+      with the same definition. <a href="https://lhoare.lean4knowledge.com/">λHoare</a>,
+      which I am designing now, restates Meta's
+      <a href="https://github.com/facebookresearch/leanified-hoare-logic">Leanified Hoare Logic</a>
+      — a small imperative language with a trusted semantics in Lean — as λProlog
+      clauses running inside Lean through
+      <a href="https://lean-elpi.lean4knowledge.com/">lean-elpi</a>.
+    </p>
+    <p>
+      Read one way, the clauses are an interpreter: they run programs, and are tested
+      against LHL's verified one. Read another way, they search: backtracking over
+      inputs finds a counterexample, which becomes a kernel-checked proof that the
+      program does not meet its spec. Read a third way, they build the proof term for
+      a Hoare triple or a weakest precondition. The intermediate assertions that a
+      person or an LLM would otherwise write by hand become logic variables that
+      unification solves. What is left as creative input is small: loop invariants
+      and contracts. That is exactly the part worth asking a model for — and the part
+      the kernel will check anyway.
+    </p>
+
+    <h2>Keeping the spec honest</h2>
+    <p>
+      A spec that agents can edit is not a spec. If the gate is "the theorem holds",
+      the cheapest way through is to weaken the theorem, and a sufficiently eager
+      agent will find it. So the spec layer needs its own defences, and they are
+      mechanical:
+    </p>
+    <ul class="start">
+      <li>The spec and the golden statements of every theorem live in protected paths. A change to them needs a person to move an approval tag; until then the gate is red, which is the gate doing its job.</li>
+      <li>An axiom allowlist fails the build on anything beyond Lean's standard three, and fails closed when a key theorem has no report.</li>
+      <li>Agent-written Lean is linted for the escape hatches — new instances, notation, <code>implemented_by</code> — that would let a proof mean less than it says.</li>
+      <li>Proofs are replayed by independent checkers, and the gates themselves run from the approved version, not the branch under test.</li>
+    </ul>
+    <p>
+      In the companion repository an adversarial suite applies 26 attacks — weakened
+      theorems and specs, hidden axioms, a kernel-unchecked proof of
+      <code>False</code>, tampered gates, forged Rust translations — and requires the
+      right gate to stop each one. All 26 are stopped. That number matters less than
+      the habit: the spec layer is attacked on purpose, as part of the build.
+    </p>
+
+    <h2>What it does not give you</h2>
+    <p>
+      An executable spec is only as right as what it says. If the contract is wrong,
+      the code will be checked, consistently and with proofs, against the wrong
+      contract. A spec makes intent precise; it does not make it correct. That is why
+      it has to be small, and why a person has to own it.
+    </p>
+    <p>
+      There is a trusted base, and it should be written down. The parser that reads
+      an engine's output into the checker is trusted code — which is why, in the sort
+      checker, it rejects anything malformed rather than guessing. So are the
+      compiler, the runtime, and every part that is differential-tested rather than
+      proven. A verifiable system is one where you can say exactly what is verified.
+    </p>
+    <p>
+      And it costs something. Writing the spec is real work, and proving the
+      implementation against it is more. Most components do not need the last step:
+      a reference model and a differential test catch the agent's tidy sort without
+      a single proof about Rust. Proofs belong where a bug is expensive and the
+      property is crisp — money, permissions, protocols, the state an agent is allowed
+      to be in.
+    </p>
+
+    <h2>Where to start</h2>
+    <ul class="start">
+      <li>
+        <a href={a.book.href}>Lean 4, Rust and Agents</a> — the method in full: a
+        human-owned spec, an agent-written implementation, and the gates between them,
+        with every listing in the <a href="https://github.com/Volland/lean4-rust-and-agents-code">companion code</a>.
+      </li>
+      <li>
+        <a href="https://leanpub.com/littleleaner">The Little Leaner</a> — if Lean is
+        new: dependent types and proofs from zero, one question at a time.
+      </li>
+      <li>
+        <a href="/projects#lean">Verification in Lean 4</a> — hareL4, λHoare, LeanRDF,
+        lean-elpi and the rest, with the courses at
+        <a href="https://lean4knowledge.com">lean4knowledge.com</a>.
+      </li>
+      <li>
+        <a href="/writing/lean-verifiable-agents">The LLM proposes. Lean decides.</a>
+        — the companion essay, on the same idea applied to an agent's memory.
+      </li>
+      <li>
+        And if you would like this fitted to your own codebase:
+        <a href="/services">executable specifications for agent-written code</a>.
+      </li>
+    </ul>
+
+    <p class="sign">— Volodymyr Pavlyshyn, Berlin</p>
+    <p class="back"><a href="/writing">← All writing</a></p>
+  </article>
+</Base>
+
+<style>
+  .essay { max-width: 42rem; }
+  .crumb { margin: 2.6rem 0 0.6rem; }
+  .crumb a { color: var(--ink-faded); text-decoration: none; }
+  .crumb a:hover { color: var(--orange); }
+  .essay h2 { margin-top: 2.6rem; }
+  .essay :not(pre) > code { font-size: 0.88em; background: var(--paper-deep); padding: 0.05em 0.3em; }
+
+  .code { margin: 1.6rem 0; }
+  .code pre {
+    margin: 0;
+    padding: 1.1rem 1.3rem;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+  .code figcaption { margin-top: 0.6rem; font-size: 0.82rem; color: var(--ink-faded); }
+
+  .loop { padding-left: 1.3rem; }
+  .loop li { padding: 0.35rem 0; }
+  .start { padding-left: 1.2rem; }
+  .start li { padding: 0.4rem 0; }
+  .sign { margin-top: 2.6rem; font-style: italic; color: var(--ink-faded); }
+  .back { margin-top: 1.6rem; font-size: 0.95rem; }
+</style>

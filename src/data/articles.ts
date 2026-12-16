@@ -13,6 +13,17 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'executable-specs-lean',
+    title: 'A spec you can run',
+    standfirst:
+      'Agents now write code faster than anyone can review it. Move the trust out of the diff and into a specification small enough to read, precise enough to run, and formal enough to prove things about — one artefact, written in Lean 4.',
+    summary:
+      'On executable specifications in Lean 4: one artefact that runs as a reference model, tests the implementation and carries the theorems — with a sort, Harel statecharts and Hoare logic as examples, and an honest list of what it does not give you.',
+    date: '16 December 2026',
+    iso: '2026-12-16',
+    book: { title: 'Lean 4, Rust and Agents', href: 'https://leanpub.com/lean4rustandagents' },
+  },
+  {
     slug: 'lean-verifiable-agents',
     title: 'The LLM proposes. Lean decides.',
     standfirst:
