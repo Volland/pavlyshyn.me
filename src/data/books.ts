@@ -3,7 +3,7 @@
 // `books` is the professional catalogue (/books). Personal-project books — tea, yerba
 // mate, fiction — live in `otherBooks` and have their own page, /personal.
 
-export type Shelf = 'memory' | 'modelling' | 'substrates' | 'practice';
+export type Shelf = 'memory' | 'modelling' | 'proof' | 'substrates' | 'practice';
 
 // How to read it: 'deep' = cover to cover; 'quick' = skim, or dip into as a reference.
 export type Depth = 'deep' | 'quick';
@@ -15,6 +15,7 @@ export type ThemeId =
   | 'time'
   | 'identity'
   | 'logic'
+  | 'verification'
   | 'retrieval'
   | 'architecture';
 
@@ -54,6 +55,7 @@ export const themes: { id: ThemeId; label: string }[] = [
   { id: 'time', label: 'Time' },
   { id: 'identity', label: 'Identity & trust' },
   { id: 'logic', label: 'Logic & types' },
+  { id: 'verification', label: 'Proof & verification' },
   { id: 'architecture', label: 'Architecture & impact' },
 ];
 
@@ -78,6 +80,11 @@ export const shelves: { id: Shelf; label: string; note: string }[] = [
     id: 'modelling',
     label: 'Knowledge modelling',
     note: 'How to shape what an agent knows so it can reason over it, not just retrieve it.',
+  },
+  {
+    id: 'proof',
+    label: 'Lean, logic & verification',
+    note: 'Lean 4, λProlog and the proofs behind them: from first questions about dependent types to specifications that agent-written code has to answer to. Every book here compiles.',
   },
   {
     id: 'substrates',
@@ -134,6 +141,16 @@ export const books: Book[] = [
     readNote: 'For teams running memory in production, not just designing it.',
   },
   {
+    slug: 'sharedmemory',
+    title: 'Shared Memory for Agentic Coding',
+    blurb:
+      'The replay button works, the test passes — and the customer already received the order. A way for a team and its coding agents to find the decision behind the code: typed decision graphs, bitemporal memory and context packets, with runnable examples.',
+    shelf: 'memory',
+    themes: ['memory', 'time', 'architecture'],
+    depth: 'quick',
+    readNote: 'For teams whose coding agents keep rediscovering last month’s decisions.',
+  },
+  {
     slug: 'agenticworldmodels',
     title: 'World Models for AI Agents',
     blurb:
@@ -175,23 +192,63 @@ export const books: Book[] = [
     depth: 'quick',
     readNote: 'Four relation types worth knowing; the idea lands in a chapter.',
   },
+  // ─── Lean, logic & verification ─────────────────────────────────────
   {
-    slug: 'bulletproofknowledge',
+    slug: 'littleleaner',
+    title: 'The Little Leaner',
+    blurb:
+      'Dependent types and proofs in Lean 4, one question at a time — taught the way The Little Schemer taught recursion. Start with a pond of eight critters; end with a compiler that is proved to keep its meaning. Every output and goal in the book is golden-tested.',
+    shelf: 'proof',
+    themes: ['logic', 'verification'],
+    depth: 'deep',
+    readNote: 'Start here if Lean is new: no Mathlib, no prerequisites, one small question per page.',
+  },
+  {
+    slug: 'littleelpier',
+    title: 'The Little Elpier',
+    blurb:
+      'What eats a fly? Ask the pond. Higher-order logic, types and λProlog from zero, one question at a time, on lean-elpi. Open access under CC BY 4.0 — free as PDF and EPUB, and on Leanpub for those who want to pay for the next one.',
+    shelf: 'proof',
+    themes: ['logic'],
+    depth: 'quick',
+    readNote: 'The gentlest way into λProlog — short frames you can read in an evening.',
+  },
+  {
+    slug: 'logic4agenticai',
+    title: 'Logic for Agents: Building Neurosymbolic AI with Elpi',
+    blurb:
+      'Logic programming as the reasoning layer an LLM agent lacks: λProlog relations, binders and hypothetical reasoning, meta-interpreters and constraint rules, LF proof certificates checked by Lean — and a Python agent whose memory refuses what it cannot justify.',
+    shelf: 'proof',
+    themes: ['logic', 'verification', 'memory'],
+    depth: 'deep',
+    readNote: 'The bridge from logic programming to working agents — the reasoning half of neurosymbolic AI.',
+  },
+  {
+    slug: 'bulletproofknowledge-aiagents',
     title: 'Bulletproof Knowledge',
     blurb:
       'Hallucination-resistant neurosymbolic agents in Lean 4 and λProlog. A fact enters memory only with a kernel-checked proof that memory stays consistent, and an answer leaves it only with a proof from what is stored. The LLM proposes; Lean decides.',
-    shelf: 'modelling',
-    themes: ['logic', 'memory', 'graph-substrate'],
+    shelf: 'proof',
+    themes: ['logic', 'verification', 'memory', 'graph-substrate'],
     depth: 'deep',
     readNote: 'Where the modelling becomes provable — every snippet compiles, and the last chapter is a working agent.',
-    inProgress: true,
+  },
+  {
+    slug: 'lean4rustandagents',
+    title: 'Lean 4, Rust and Agents',
+    blurb:
+      'The spec layer for agent-written code. Agents write Rust faster than you can review it: learn enough Lean 4 to own a small, checkable specification, and let differential tests, certificates and proofs decide what to trust.',
+    shelf: 'proof',
+    themes: ['verification', 'architecture', 'logic'],
+    depth: 'deep',
+    readNote: 'For Rust teams handing code to agents — executable specs instead of longer reviews.',
   },
   {
     slug: 'dependenttypesdttlogicholforaiagentreadyknowledgegraphs',
     title: 'Dependent Types & Logic for AI Agent Ready Knowledge Graphs',
     blurb:
       'What dependent type theory and higher-order logic offer a knowledge graph: constraints that hold by construction, and models that cannot express nonsense.',
-    shelf: 'modelling',
+    shelf: 'proof',
     themes: ['logic', 'graph-substrate'],
     depth: 'quick',
     readNote: 'Formal foundations — skim for the ideas, go deep only if you design the schema layer.',
@@ -286,7 +343,7 @@ export const books: Book[] = [
     blurb:
       'Agents that can explain themselves afterwards. A statechart offers the moves, a model or a person picks among them, and a journal records every input — so the run replays exactly and the record explains itself. Built on a worked consumer-lending case, one runnable crate per chapter.',
     shelf: 'practice',
-    themes: ['architecture', 'logic', 'identity'],
+    themes: ['architecture', 'logic', 'verification', 'identity'],
     depth: 'deep',
     readNote: 'For anyone whose agent will be asked why — and for the compliance and audit people who will ask.',
   },
@@ -424,5 +481,11 @@ export const readingPaths = [
     slug: 'clarityengineer',
     reader: 'For architects and engineering leads accountable for outcomes, not output.',
     outcome: 'See how clear decisions — not more code — are what move the business.',
+  },
+  {
+    label: 'For proof and verification',
+    slug: 'littleleaner',
+    reader: 'For engineers who want their agent, or their agent-written code, to be checked rather than trusted.',
+    outcome: 'Learn dependent types and proofs in Lean 4 from zero — then move on to Logic for Agents and Lean 4, Rust and Agents.',
   },
 ].map((path) => ({ ...path, book: books.find((book) => book.slug === path.slug)! }));

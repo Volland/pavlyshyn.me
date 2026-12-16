@@ -44,8 +44,11 @@ const themeNodes = themes.map((t) => {
     ...t,
     x: CX + Math.cos(a) * R_THEME,
     y: CY + Math.sin(a) * R_THEME,
-    anchor: Math.cos(a) > 0.25 ? 'end' : Math.cos(a) < -0.25 ? 'start' : 'middle',
-    dy: Math.sin(a) > 0.5 ? 16 : -12,
+    // Labels sit outside the ring, anchored away from it, so neighbouring
+    // hubs never grow into each other however many themes there are.
+    lx: CX + Math.cos(a) * (R_THEME + 12),
+    ly: CY + Math.sin(a) * (R_THEME + 12) + (Math.sin(a) > 0.5 ? 9 : Math.sin(a) < -0.5 ? -3 : 4),
+    anchor: Math.cos(a) > 0.2 ? 'start' : Math.cos(a) < -0.2 ? 'end' : 'middle',
   };
 });
 
@@ -66,15 +69,16 @@ const byDepth = (['deep', 'quick'] as const).map((d) => ({
 
 <Base
   title="Books — Volodymyr Pavlyshyn"
-  description={`${books.length} books on agent memory, knowledge modelling, edge graph substrates and architecture practice — with a guide to what to read in depth and what to skim.`}>
+  description={`${books.length} books on agent memory, knowledge modelling, Lean 4, logic and verification, edge graph substrates and architecture practice — with a guide to what to read in depth and what to skim.`}>
 
   <div class="page">
     <header class="head">
       <h1 class="display">The catalogue</h1>
       <p class="standfirst">
         {published} published{books.length > published && `, ${books.length - published} in progress`}.
-        Four shelves: how an agent remembers, how to model what it knows, the databases
-        it remembers on, and how architecture turns into business impact. Not all of it
+        Five shelves: how an agent remembers, how to model what it knows, how to prove
+        it — Lean 4, λProlog and executable specifications — the databases it remembers
+        on, and how architecture turns into business impact. Not all of it
         needs a cover-to-cover read — the guide below says which books do. Everything is
         on Leanpub, where the pricing is yours to set — and one is
         <a href="#print">in print from Packt</a>.
@@ -163,7 +167,7 @@ const byDepth = (['deep', 'quick'] as const).map((d) => ({
       </p>
 
       <div class="graph-wrap" data-graph>
-        <svg viewBox="0 0 400 400" role="group"
+        <svg viewBox="-95 -5 590 410" role="group"
              aria-label={`Explore ${graphBooks.length} books connected to ${themes.length} subjects. Choose a subject to filter, or a book to find it in the catalogue.`}>
           <circle class="ring" cx={CX} cy={CY} r={R_THEME} />
           <circle class="ring faint" cx={CX} cy={CY} r="104" />
@@ -179,7 +183,7 @@ const byDepth = (['deep', 'quick'] as const).map((d) => ({
                aria-pressed="false" aria-label={`Filter by ${t.label}`}>
               <circle class="hit-area" cx={t.x} cy={t.y} r="16" />
               <circle cx={t.x} cy={t.y} r="6.5" />
-              <text x={t.x} y={t.y + t.dy} text-anchor={t.anchor}>{t.label}</text>
+              <text x={t.lx} y={t.ly} text-anchor={t.anchor}>{t.label}</text>
             </g>
           ))}
 
@@ -254,7 +258,7 @@ const byDepth = (['deep', 'quick'] as const).map((d) => ({
   .shelf-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; }
   .shelf[hidden] { display: none; }
   .shelf, .card { scroll-margin-top: 1.5rem; }
-  .reading-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .reading-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; }
   .reading-path { border-top: 1px solid var(--rule); padding-top: 1rem; }
   .reading-path h3 { font-size: 1.15rem; }
   .reading-path p:not(.meta) { font-size: 0.9rem; color: var(--ink-faded); }
@@ -286,7 +290,7 @@ const byDepth = (['deep', 'quick'] as const).map((d) => ({
     align-items: center;
   }
   @media (max-width: 48rem) { .graph-wrap { grid-template-columns: 1fr; } }
-  .graph-wrap svg { width: 100%; height: auto; max-width: 30rem; margin: 0 auto; }
+  .graph-wrap svg { width: 100%; height: auto; max-width: 42rem; margin: 0 auto; }
 
   .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
   .ring.faint { stroke-dasharray: 2 4; opacity: 0.65; }

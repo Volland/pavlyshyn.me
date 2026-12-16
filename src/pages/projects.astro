@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Ornament from '../components/Ornament.astro';
 import DiagramPlate from '../components/DiagramPlate.astro';
-import { tools, products, research, lean, thesis } from '../data/projects';
+import { tools, products, research, lean, leanHub, leanGroups, companions, thesis } from '../data/projects';
 
 const memory = [...products.filter((p) => p.group === 'memory')].sort(
   (a, b) => (b.slug === 'typedgraph' ? 1 : 0) - (a.slug === 'typedgraph' ? 1 : 0),
@@ -12,7 +12,7 @@ const tooling = products.filter((p) => p.group === 'tooling');
 
 <Base
   title="Projects — Volodymyr Pavlyshyn"
-  description="Open-source memory and agents — TypedGraph, Tiramemsu, OxigraphDB, and Vertep for explainable agents — Lean 4 libraries that prove it, and four visual editors where you draw the model and ship the text: Factum ORM, LPG Modeler, Causal Canvas, Vertepnyk.">
+  description="Open-source memory and agents — TypedGraph, Tiramemsu, OxigraphDB, and Vertep for explainable agents — verification in Lean 4 with executable specifications (hareL4 statecharts, λHoare, LeanRDF, lean-elpi, at lean4knowledge.com), and four visual editors where you draw the model and ship the text.">
 
   <div class="page">
     <header class="head">
@@ -20,7 +20,8 @@ const tooling = products.filter((p) => p.group === 'tooling');
       <p class="standfirst">
         My open-source work, in three lines: <a href="#memory">memory systems</a> — the
         shared spaces where agents and people keep context and exchange knowledge —
-        <a href="#lean">Lean 4 libraries</a> that prove what that memory promises, and
+        <a href="#lean">verification in Lean 4</a> — executable specifications and proofs of
+        what that memory, those statecharts and that code promise — and
         <a href="#modeling">modelling tools</a> for drawing a domain and shipping it as text.
       </p>
     </header>
@@ -59,29 +60,60 @@ const tooling = products.filter((p) => p.group === 'tooling');
     <Ornament />
 
     <section id="lean">
-      <h2 class="section-title">Proved in Lean 4</h2>
+      <h2 class="section-title">Verification in Lean 4</h2>
       <p class="standfirst">
-        An agent's memory makes promises — it never forgets, it never holds a
-        contradiction, a query means what it says. In Lean 4 those promises become
-        types and theorems the compiler checks, rather than tests that hope. Logic
-        programming, typed database clients, and a proven port of Tiramemsu. The
-        libraries, mini-books and courses live at <a href="https://lean4knowledge.com">lean4knowledge.com</a>;
-        why it matters for agents: <a href="/writing/lean-verifiable-agents">Lean and verifiable agents</a>.
+        An agent's memory, a statechart, a piece of agent-written Rust — each makes
+        promises. In Lean 4 those promises become executable specifications and theorems
+        the kernel checks, rather than tests that hope. Harel statecharts with a verified
+        interpreter, Hoare logic as clauses, RDF semantics with certified answers, and
+        typed, proven data layers. Why it matters for agents:
+        <a href="/writing/lean-verifiable-agents">The LLM proposes. Lean decides.</a>
       </p>
-      <ul class="lean">
-        {lean.map((l) => (
-          <li>
-            <h3 class="tool-name">{l.home ? <a href={l.home.href}>{l.name}</a> : l.name}</h3>
-            {l.release && <span class="stars">{l.release}</span>}
-            <p class="tool-tagline">{l.tagline}</p>
-            <p class="product-summary">{l.body}</p>
-            <p class="repo-links">
-              {l.home && <a href={l.home.href}>{l.home.label}</a>}
-              {l.links.map((x) => <a href={x.href}>{x.label}</a>)}
-            </p>
-          </li>
-        ))}
-      </ul>
+
+      <aside class="hub">
+        <p class="meta">The hub</p>
+        <h3 class="tool-name"><a href={leanHub.href}>{leanHub.name}</a></h3>
+        <p class="tool-tagline">{leanHub.tagline}</p>
+        <p class="product-summary">{leanHub.body}</p>
+        <p class="tool-links">
+          <a class="btn" href={leanHub.href}>Visit lean4knowledge.com</a>
+          {leanHub.links.map((x) => <a href={x.href}>{x.label}</a>)}
+        </p>
+      </aside>
+
+      {leanGroups.map((g) => (
+        <div class="lean-group" id={`lean-${g.id}`}>
+          <h3 class="group-title">{g.label}</h3>
+          <p class="group-note">{g.note}</p>
+          <ul class="lean">
+            {lean.filter((l) => l.group === g.id).map((l) => (
+              <li>
+                <h4 class="tool-name">{l.home ? <a href={l.home.href}>{l.name}</a> : l.name}</h4>
+                {l.release && <span class="stars">{l.release}</span>}
+                <p class="tool-tagline">{l.tagline}</p>
+                <p class="product-summary">{l.body}</p>
+                <p class="repo-links">
+                  {l.home && <a href={l.home.href}>{l.home.label}</a>}
+                  {l.links.map((x) => <a href={x.href}>{x.label}</a>)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="lean-group" id="lean-companions">
+        <h3 class="group-title">Books that compile</h3>
+        <p class="group-note">
+          Every snippet in these books is cut from a repository, and every printed output,
+          error and goal is a golden file the build checks. If it is in the book, it runs.
+        </p>
+        <ul class="companions">
+          {companions.map((c) => (
+            <li><a href={c.href}>{c.book}</a> <a class="repo" href={c.repo}>code</a></li>
+          ))}
+        </ul>
+      </div>
     </section>
 
     <Ornament />
@@ -222,6 +254,40 @@ const tooling = products.filter((p) => p.group === 'tooling');
   .product-summary { color: var(--ink-faded); font-size: 0.95rem; }
   .product .tool-links { flex-wrap: wrap; }
 
+  .hub {
+    margin: 2rem 0 0.6rem;
+    padding: 1.6rem 1.8rem;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--orange);
+  }
+  .hub .meta { margin: 0 0 0.3rem; }
+  .hub .tool-name { font-size: 1.5rem; }
+  .hub .product-summary { max-width: 42rem; }
+  .lean-group { margin-top: 2.4rem; }
+  .group-title {
+    font-variant: small-caps;
+    letter-spacing: 0.09em;
+    text-transform: lowercase;
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .group-note { color: var(--ink-faded); max-width: 42rem; margin: 0.4rem 0 0; font-size: 0.95rem; }
+  .companions {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.5rem 2rem;
+  }
+  .companions li { border-top: 1px solid var(--rule); padding: 0.6rem 0; }
+  .companions .repo {
+    margin-left: 0.5rem;
+    font-size: 0.8rem;
+    font-variant: small-caps;
+    letter-spacing: 0.11em;
+    text-decoration: none;
+  }
   .lean {
     list-style: none;
     padding: 0;

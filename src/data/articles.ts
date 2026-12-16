@@ -21,7 +21,7 @@ export const articles: Article[] = [
       'On Lean 4 and verifiable agents: certified memory, kernel-checked reasoning with λProlog, typed database access, and what a proof can and cannot promise.',
     date: '29 October 2026',
     iso: '2026-10-29',
-    book: { title: 'Bulletproof Knowledge', href: 'https://leanpub.com/bulletproofknowledge' },
+    book: { title: 'Bulletproof Knowledge', href: 'https://leanpub.com/bulletproofknowledge-aiagents' },
   },
 ];
 

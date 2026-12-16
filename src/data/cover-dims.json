@@ -15,9 +15,9 @@
     "h": 520,
     "w": 347
   },
-  "bulletproofknowledge": {
-    "h": 520,
-    "w": 347
+  "bulletproofknowledge-aiagents": {
+    "h": 568,
+    "w": 379
   },
   "clarityengineer": {
     "h": 520,
@@ -59,6 +59,22 @@
     "h": 520,
     "w": 347
   },
+  "lean4rustandagents": {
+    "h": 565,
+    "w": 400
+  },
+  "littleelpier": {
+    "h": 565,
+    "w": 400
+  },
+  "littleleaner": {
+    "h": 568,
+    "w": 379
+  },
+  "logic4agenticai": {
+    "h": 568,
+    "w": 379
+  },
   "metagraphforaiagents": {
     "h": 520,
     "w": 347
@@ -78,6 +94,10 @@
   "rustygraphs-airedy": {
     "h": 520,
     "w": 347
+  },
+  "sharedmemory": {
+    "h": 568,
+    "w": 379
   },
   "sovereign-ai-agents": {
     "h": 520,

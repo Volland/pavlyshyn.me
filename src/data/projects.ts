@@ -274,38 +274,193 @@ failed   Violation           1  PersonShape.worksFor.maxCount
   },
 ];
 
-// Lean 4 libraries: the same memory work, with the parts that matter proved or
-// checked by the compiler. Each has its own site; there is no page here.
+// Verification in Lean 4: executable specifications, proof search and proven data
+// layers. Each has its own site — most under lean4knowledge.com; there is no page here.
+export type LeanGroup = 'specs' | 'proof' | 'data';
+
 export interface LeanProject {
   name: string;
   tagline: string;
   body: string;
+  group: LeanGroup;
+  // A release number, or an honest status word (alpha, planning, preview).
   release?: string;
   home?: { label: string; href: string };
   links: { label: string; href: string }[];
 }
 
+export const leanHub = {
+  name: 'Lean 4 Knowledge',
+  href: 'https://lean4knowledge.com',
+  tagline: 'Graph engineering meets formal reasoning.',
+  body: `The home of this work: the libraries below, a free mini-book for most of them,
+  short courses — Lean 4 for graph engineers, ELPI and higher-order reasoning — and
+  articles on why an agent's knowledge should carry its own proof. From connected
+  data to certified reasoning.`,
+  links: [
+    { label: 'Projects', href: 'https://lean4knowledge.com/projects/' },
+    { label: 'Courses', href: 'https://lean4knowledge.com/learn/' },
+    { label: 'Books', href: 'https://lean4knowledge.com/books/' },
+  ],
+};
+
+export const leanGroups: { id: LeanGroup; label: string; note: string }[] = [
+  {
+    id: 'specs',
+    label: 'Executable specifications',
+    note: `A specification you can run is one you can test against, and one you can prove
+    things about. Write the behaviour once, in Lean, small enough for a person to own —
+    then let the implementation, often agent-written, answer to it through
+    differential tests, certificates and proofs.`,
+  },
+  {
+    id: 'proof',
+    label: 'Logic, proof search and program verification',
+    note: `Let logic search, let Lean check. λProlog finds the answer or the proof; the
+    Lean kernel accepts it or it does not count. A bug in the search can only produce
+    a rejected certificate, never a wrong answer.`,
+  },
+  {
+    id: 'data',
+    label: 'Proven memory and typed data',
+    note: `The databases an agent remembers on, with the parts that matter checked by
+    the compiler: a never-forget store with proven semantics, and clients in which an
+    ill-typed query does not compile.`,
+  },
+];
+
 export const lean: LeanProject[] = [
+  // ─── Executable specifications ──────────────────────────────────────
+  {
+    name: 'hareL4',
+    group: 'specs',
+    tagline: 'Harel statecharts you can prove things about.',
+    body: `A pure Lean 4 statechart library on W3C SCXML. The semantics is a
+    declarative specification, written from the W3C prose as inductive relations; an
+    executable interpreter that follows Appendix D is proven sound and complete
+    against it. Every reachable configuration is legal and a step is deterministic;
+    where the prose and Appendix D disagree, each variant is a named switch with a
+    counterexample and a theorem. A total parser gives parse (print c) = c, and a
+    checker turns properties of your own chart into kernel-checked theorems. Passes
+    161 of 161 applicable W3C tests; the Lean model of Vertep is moving onto it.`,
+    release: 'alpha',
+    home: { label: 'harel4.lean4knowledge.com', href: 'https://harel4.lean4knowledge.com/' },
+    links: [
+      { label: 'Source', href: 'https://github.com/Volland/hareL4' },
+      { label: 'Specs', href: 'https://github.com/Volland/hareL4/tree/main/openspec/specs' },
+      { label: 'Vertep', href: '/projects/vertep' },
+    ],
+  },
+  {
+    name: 'The Spec Layer',
+    group: 'specs',
+    tagline: 'Lean 4 as the spec layer for agent-written Rust.',
+    body: `Agents write Rust faster than people can review it, so trust moves out of
+    the diff: a small Lean model that humans own and agents may not edit, an
+    untrusted Rust implementation, and checkers that decide whether to believe it.
+    Differential tests against an executable reference model, a proven sort
+    checker, Charon and Aeneas proofs of the real Rust, and five gates — which stop
+    all 26 planted attacks, from weakened theorems to forged translations.`,
+    home: { label: 'The book', href: 'https://leanpub.com/lean4rustandagents' },
+    links: [
+      { label: 'Source', href: 'https://github.com/Volland/lean4-rust-and-agents-code' },
+      { label: 'Lean listings', href: 'https://github.com/Volland/lean4-rust-and-agents-examples' },
+    ],
+  },
+  {
+    name: 'agent.lean',
+    group: 'specs',
+    tagline: 'A tiny, verifiable agent library in Lean 4 that compiles to C.',
+    body: `The whole agent is one pure function from state and event to new state and
+    effects, so it can be proved about, replayed exactly and embedded anywhere. Rules
+    such as "send_payment only after confirm_user in the same turn" are theorems
+    enforced by construction, not instructions in a prompt. Lean compiles to C, so
+    the same agent runs on a Raspberry Pi, an iPhone or an Android phone — with
+    Swift and Kotlin bindings and an in-process llama.cpp adapter.`,
+    release: 'v0.1 preview',
+    links: [{ label: 'Source', href: 'https://github.com/Volland/agent.lean' }],
+  },
+  {
+    name: 'openspec-tg',
+    group: 'specs',
+    tagline: 'Specs that a pull request cannot quietly skip.',
+    body: `An Archon workflow pack that ships OpenSpec changes to reviewed pull requests,
+    with Typed Graph as the gate: it fails when a requirement has no implementing code,
+    when a scenario has no verifying test, or when a link points at a requirement that
+    does not exist. After the merge it checks the specs again and writes the change's
+    intent into the graph, so the next agent that touches the code finds it.`,
+    home: { label: 'volland.github.io/archon-openspec-tg', href: 'https://volland.github.io/archon-openspec-tg/' },
+    links: [
+      { label: 'Source', href: 'https://github.com/Volland/archon-openspec-tg' },
+      { label: 'TypedGraph', href: '/projects/typedgraph' },
+    ],
+  },
+
+  // ─── Logic, proof search and program verification ───────────────────
   {
     name: 'lean-elpi',
+    group: 'proof',
     tagline: 'λProlog inside Lean 4, with proofs the kernel checks.',
     body: `A clean-room Lean 4 implementation of ELPI, the λProlog dialect behind
     Coq-Elpi. Write tactics, commands and proof search as logic programs, share types
     and functions with Lean in both directions (deriving Elpi, elpi_extern), and turn
     what a search finds into a certificate Lean's kernel accepts. Runs all 24 of
     ELPI's own performance programs; also ships as a standalone binary and as Python,
-    Node.js and Rust packages over one native library.`,
-    release: 'v0.3.3',
-    home: { label: 'volland.github.io/lean-elpi', href: 'https://volland.github.io/lean-elpi/' },
+    Node.js and Rust packages over one native library. The engine under every book on
+    the logic shelf.`,
+    release: 'v0.4.3',
+    home: { label: 'lean-elpi.lean4knowledge.com', href: 'https://lean-elpi.lean4knowledge.com/' },
     links: [
       { label: 'Source', href: 'https://github.com/Volland/lean-elpi' },
+      { label: 'Mini-book', href: 'https://lean-elpi.lean4knowledge.com/book/' },
       { label: 'PyPI', href: 'https://pypi.org/project/leanelpi/' },
       { label: 'npm', href: 'https://www.npmjs.com/package/@lean-elpi/leanelpi' },
       { label: 'crates.io', href: 'https://crates.io/crates/leanelpi' },
     ],
   },
   {
+    name: 'LeanRDF',
+    group: 'proof',
+    tagline: 'RDF semantics you can prove.',
+    body: `A native RDF 1.2 data model and the W3C semantics of RDF, RDFS, OWL 2 RL and
+    EL, SPARQL 1.1 and SHACL Core, written as Lean definitions. Elpi saturates a graph
+    and emits a certificate; a checker proven sound turns it into the theorem that the
+    graph entails the answer. Where a certificate is not enough, the engine itself is
+    proven: the SPARQL evaluator and the SHACL validator compute their semantics
+    exactly. Passes the W3C SHACL Core suite 98 of 98 and RDFC-1.0 86 of 86; no sorry,
+    no new axioms, no Mathlib.`,
+    release: 'v0.14.1',
+    home: { label: 'rdf-lean.lean4knowledge.com', href: 'https://rdf-lean.lean4knowledge.com/' },
+    links: [
+      { label: 'Source', href: 'https://github.com/Volland/rdf-lean' },
+      { label: 'Mini-book', href: 'https://rdf-lean.lean4knowledge.com/book/' },
+      { label: 'Examples', href: 'https://rdf-lean.lean4knowledge.com/examples/' },
+    ],
+  },
+  {
+    name: 'λHoare',
+    group: 'proof',
+    tagline: 'Hoare logic as clauses: run it, search it, prove it.',
+    body: `Meta's Leanified Hoare Logic restated as λProlog clauses that run inside
+    Lean 4 through lean-elpi. One relational definition interprets programs, searches
+    for counterexamples and builds the proof terms for weakest preconditions, Hoare
+    triples, verification conditions and big-step semantics — so the only creative
+    input a proof needs is the loop invariants and contracts, from a person or an LLM.
+    The same machinery then verifies safe Rust through Charon. ELPI does the work; the
+    kernel checks every result. Early: the plan, the design and the mini-book come first.`,
+    release: 'planning',
+    home: { label: 'lhoare.lean4knowledge.com', href: 'https://lhoare.lean4knowledge.com/' },
+    links: [
+      { label: 'Source', href: 'https://github.com/Volland/lambda-hoare' },
+      { label: 'Mini-book', href: 'https://lhoare.lean4knowledge.com/book/' },
+      { label: 'Leanified Hoare Logic (Meta)', href: 'https://github.com/facebookresearch/leanified-hoare-logic' },
+    ],
+  },
+
+  // ─── Proven memory and typed data ───────────────────────────────────
+  {
     name: 'lean-tiramemsu',
+    group: 'data',
     tagline: 'Tiramemsu, ported to Lean 4 with its core semantics proven.',
     body: `The never-forget memory, with its claims machine-checked. The value codec,
     the store state machine — never forget, idempotent assert, supersede replay,
@@ -320,6 +475,7 @@ export const lean: LeanProject[] = [
   },
   {
     name: 'typedb-lean',
+    group: 'data',
     tagline: 'A TypeDB 3 client where a write in a read transaction does not compile.',
     body: `Read, write and schema transactions are different types; typeql! escapes
     every interpolated value, so user data cannot change a query's structure. A
@@ -330,11 +486,12 @@ export const lean: LeanProject[] = [
     home: { label: 'volland.github.io/typedb-lean', href: 'https://volland.github.io/typedb-lean/' },
     links: [
       { label: 'Source', href: 'https://github.com/Volland/typedb-lean' },
-      { label: 'API reference', href: 'https://volland.github.io/typedb-lean/api/TypeDB.html' },
+      { label: 'Mini-book', href: 'https://volland.github.io/typedb-lean/book/index.html' },
     ],
   },
   {
     name: 'ladybug-lean',
+    group: 'data',
     tagline: 'Typed Cypher for LadybugDB, checked against your schema at compile time.',
     body: `Declare Lean structures as node and relationship tables; queries — written
     with a builder or as cypher% text — fail to compile on an unknown label, a wrong
@@ -345,22 +502,20 @@ export const lean: LeanProject[] = [
     home: { label: 'volland.github.io/ladybug-lean', href: 'https://volland.github.io/ladybug-lean/' },
     links: [
       { label: 'Source', href: 'https://github.com/Volland/ladybug-lean' },
-      { label: 'Mini book', href: 'https://volland.github.io/ladybug-lean/book.html' },
+      { label: 'Mini-book', href: 'https://volland.github.io/ladybug-lean/book.html' },
     ],
   },
-  {
-    name: 'bulletproof-knowledge',
-    tagline: 'Companion code for the book: a hallucination-resistant agent in Lean.',
-    body: `Every snippet printed in Bulletproof Knowledge is cut from this repository,
-    and every printed output is checked by #guard_msgs when it builds — if it is in
-    the book, it compiles. A certified store for an agent's memory, rules in λProlog
-    through lean-elpi, and a Chapter 12 agent that catches six kinds of hallucination
-    and says which rule each one broke. No Mathlib; one lake build.`,
-    links: [
-      { label: 'Source', href: 'https://github.com/Volland/bulletproof-knowledge' },
-      { label: 'The book', href: 'https://leanpub.com/bulletproofknowledge' },
-    ],
-  },
+];
+
+// Companion code: every snippet in these books is cut from a repository, and every
+// printed output is a golden file the build checks.
+export const companions: { book: string; href: string; repo: string }[] = [
+  { book: 'Bulletproof Knowledge', href: 'https://leanpub.com/bulletproofknowledge-aiagents', repo: 'https://github.com/Volland/bulletproof-knowledge' },
+  { book: 'The Little Leaner', href: 'https://leanpub.com/littleleaner', repo: 'https://github.com/Volland/little-leaner' },
+  { book: 'The Little Elpier', href: 'https://little-elpier.org/', repo: 'https://github.com/Volland/little-elpier' },
+  { book: 'Logic for Agents', href: 'https://leanpub.com/logic4agenticai', repo: 'https://github.com/Volland/logic-for-agents' },
+  { book: 'Lean 4, Rust and Agents', href: 'https://leanpub.com/lean4rustandagents', repo: 'https://github.com/Volland/lean4-rust-and-agents-code' },
+  { book: 'Shared Memory for Agentic Coding', href: 'https://leanpub.com/sharedmemory', repo: 'https://github.com/Volland/shared-memory-examples' },
 ];
 
 export interface Research {

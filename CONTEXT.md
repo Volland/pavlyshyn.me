@@ -12,8 +12,9 @@ All of Volodymyr's Leanpub titles — 25 as of launch, across three **Shelves**.
 _Avoid_: Age AI Series (see Flagged ambiguities), the books, my library
 
 **Shelf**:
-One of the three groupings the **Catalogue** is divided into: *Agents & Graphs* (the core technical
-work), *The Craft* (engineering practice and thinking), *Other Worlds* (tea, yerba mate, fiction).
+One of the five groupings the **Catalogue** is divided into: *Agent memory*, *Knowledge modelling*,
+*Lean, logic & verification*, *Embedded & edge substrates*, *Architecture & practice*. Tea, yerba mate
+and fiction live on `/personal`, outside the **Catalogue**.
 _Avoid_: category, section, collection
 
 **Edition**:
@@ -32,11 +33,33 @@ The VS Code editor for causal models that validates them — colliders, exclusio
 paths. Always *Causal*. "Casual Canvas" is a different and much sillier product.
 _Avoid_: Casual Canvas
 
-**Lean Libraries**:
-The Lean 4 block on `/projects` (`#lean`) — lean-elpi, lean-tiramemsu, typedb-lean, ladybug-lean and the
-*Bulletproof Knowledge* companion code. One thesis: what agent memory promises is proved or checked by the
-compiler, not hoped for. Each library has its own site; none gets a page here.
-_Avoid_: proof projects, Lean experiments
+**Verification Line**:
+The Lean 4 block on `/projects` (`#lean`, titled *Verification in Lean 4*). Opens with the
+**Lean 4 Knowledge** hub, then three groups — *Executable specifications* (hareL4, The Spec Layer,
+agent.lean, openspec-tg), *Logic, proof search and program verification* (lean-elpi, LeanRDF, λHoare)
+and *Proven memory and typed data* (lean-tiramemsu, typedb-lean, ladybug-lean) — and closes with
+*Books that compile*, the companion repositories. One thesis: what memory, a statechart or
+agent-written code promises is proved or checked by the kernel, not hoped for. Each project has its
+own site; none gets a page here. Statuses are stated honestly (alpha, planning, preview).
+_Avoid_: Lean Libraries (retired name), proof projects, Lean experiments
+
+**Lean 4 Knowledge**:
+lean4knowledge.com — the hub for the **Verification Line**: project sites on its subdomains
+(lean-elpi., rdf-lean., lhoare., harel4.), free mini-books, short courses and articles. The
+author's own platform, not a third-party course.
+_Avoid_: L4K, the Lean site
+
+**Executable Specification**:
+A specification written in Lean that runs — as a reference model to test an implementation against,
+and as the definition theorems are proved about. hareL4's SCXML relations, The Spec Layer's store
+model, λHoare's clauses. The point is that one artefact is both runnable and provable.
+_Avoid_: formal spec (too vague), test oracle (only half of it)
+
+**λHoare**:
+Hoare logic as λProlog clauses on lean-elpi, a companion to **Meta's** Leanified Hoare Logic (LHL).
+LHL is Meta's work; Volodymyr's repo of it is a fork and is never presented as his. λHoare is at the
+planning stage — copy must not claim it verifies anything yet.
+_Avoid_: LHL (for λHoare), lambda-hoare (the repo name) in copy
 
 **Print Edition**:
 A book from a publisher, sold through a retailer instead of Leanpub — *Graph Engineering — The Loop
@@ -104,8 +127,8 @@ books that share it. The site's one graph device — not repeated elsewhere.
 _Avoid_: book explorer, visualisation, knowledge graph (too generic here)
 
 **Theme**:
-A subject hub in the **Concept Graph** — agentic memory, graph substrate, identity & trust,
-edge / local-first, time. A book carries one or more.
+A subject hub in the **Concept Graph** — agentic memory, graph substrate, retrieval, edge / local-first,
+time, identity & trust, logic & types, proof & verification, architecture. A book carries one or more.
 _Avoid_: tag, category, topic
 
 **Timeline**:

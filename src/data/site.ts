@@ -38,6 +38,7 @@ export const elsewhere = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pavlyshyn/' },
   { label: 'GitHub', href: 'https://github.com/Volland' },
   { label: 'Leanpub', href: 'https://leanpub.com/u/vpavlyshyn' },
+  { label: 'Lean 4 Knowledge', href: 'https://lean4knowledge.com' },
   { label: 'Mastodon', href: 'https://fosstodon.org/@vpavlyshyn' },
 ];
 
